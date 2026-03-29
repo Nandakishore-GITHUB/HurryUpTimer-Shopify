@@ -12,7 +12,13 @@
     "deploy": "shopify app deploy"
   },
   "dependencies": {
-    "@shopify/app": "^3.0.0",
-    "@shopify/cli": "^3.0.0"
+    "@shopify/app": "^3.0.0"
+  },
+  "devDependencies": {
+    "@shopify/cli": "^3.92.1",
+    "@shopify/theme": "^3.49.7"
+  },
+  "engines": {
+    "node": ">=20.10.0"
   }
 }

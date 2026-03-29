@@ -1,0 +1,99 @@
+{% comment %}
+  Countdown Timer App Block
+  Rendered on product pages where the merchant has added this block.
+  Passes product data to the JS widget via data attributes.
+{% endcomment %}
+
+{% comment %} Collect the product's collection IDs {% endcomment %}
+{% assign collection_ids = '' %}
+{% for col in product.collections %}
+  {% assign collection_ids = collection_ids | append: col.id %}
+  {% unless forloop.last %}
+    {% assign collection_ids = collection_ids | append: ',' %}
+  {% endunless %}
+{% endfor %}
+
+{% comment %}
+  This div is the mount point for the Preact widget.
+
+  IMPORTANT: We give it a min-height so that when the JS loads
+  and renders the timer, there is no layout shift (CLS = 0).
+  The JS sets display:none immediately if there's no active timer.
+{% endcomment %}
+<div
+  id="countdown-timer-root"
+  style="min-height: 0; overflow: hidden;"
+  data-shop="{{ shop.permanent_domain | escape }}"
+  data-product-id="{{ product.id }}"
+  data-collection-ids="{{ collection_ids | escape }}"
+  data-api-base="{{ block.settings.api_base_url | escape }}"
+>
+  {% comment %}
+    Skeleton placeholder — shown for a split second while the
+    widget JS loads. Matches the timer's approximate height.
+    Uses the merchant's chosen colors from block settings.
+  {% endcomment %}
+  <div
+    id="countdown-skeleton"
+    style="
+      background-color: {{ block.settings.background_color }};
+      border-radius: 6px;
+      height: 80px;
+      margin: 12px 0;
+      opacity: 0.1;
+      display: block;
+    "
+  ></div>
+</div>
+
+{% comment %} Load widget CSS from the extension's assets folder {% endcomment %}
+{{ 'timer.css' | asset_url | stylesheet_tag }}
+
+{% comment %}
+  Load the widget JS as a module, deferred so it doesn't
+  block the page from rendering.
+{% endcomment %}
+<script
+  type="module"
+  src="{{ 'timer.js' | asset_url }}"
+  defer
+></script>
+
+{% schema %}
+{
+  "name": "Countdown Timer",
+  "target": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "api_base_url",
+      "label": "App API URL",
+      "info": "The base URL of your countdown timer app backend. Set by the app automatically.",
+      "default": "https://your-app-url.trycloudflare.com"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Skeleton background color",
+      "default": "#FF4444",
+      "info": "Should match your timer's background color."
+    },
+    {
+      "type": "header",
+      "content": "Placement"
+    },
+    {
+      "type": "select",
+      "id": "position",
+      "label": "Position",
+      "options": [
+        { "value": "above-title",  "label": "Above product title"  },
+        { "value": "below-title",  "label": "Below product title"  },
+        { "value": "above-button", "label": "Above add to cart"    },
+        { "value": "below-button", "label": "Below add to cart"    }
+      ],
+      "default": "above-button"
+    }
+  ]
+}
+{% endschema %}
