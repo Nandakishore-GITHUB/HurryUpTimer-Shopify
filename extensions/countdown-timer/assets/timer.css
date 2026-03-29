@@ -1,0 +1,103 @@
+/* extensions/countdown-timer/assets/timer.css */
+
+/* The outer wrapper — hidden by default until JS confirms
+   there's an active timer. Using min-height prevents CLS. */
+.countdown-wrapper {
+  min-height: 0;
+  transition: min-height 0.2s ease;
+  overflow: hidden;
+}
+
+/* When the timer is visible, reserve exactly the right space */
+.countdown-wrapper.is-visible {
+  min-height: 80px;
+}
+
+/* The main timer banner */
+.countdown-banner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 16px;
+  border-radius: 6px;
+  margin: 12px 0;
+  font-family: inherit;
+  text-align: center;
+  /* background-color and color are injected via inline styles from Liquid */
+}
+
+/* The "Offer ends in:" label text */
+.countdown-label {
+  font-size: 13px;
+  margin-bottom: 6px;
+  opacity: 0.9;
+  font-weight: 400;
+}
+
+/* The number display row: 02 : 34 : 59 */
+.countdown-digits {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  line-height: 1;
+}
+
+/* Each time unit block (hours, minutes, seconds) */
+.countdown-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 44px;
+}
+
+/* The number itself */
+.countdown-number {
+  font-size: 28px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums; /* stops digits jumping width */
+}
+
+/* The separator colon between units */
+.countdown-sep {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 14px; /* align with numbers, not labels */
+  opacity: 0.7;
+}
+
+/* "HH", "MM", "SS" labels under the numbers */
+.countdown-unit-label {
+  font-size: 10px;
+  font-weight: 400;
+  opacity: 0.7;
+  margin-top: 3px;
+  letter-spacing: 0.05em;
+}
+
+/* Urgency state — pulsing animation when < 1 hour left */
+.countdown-banner.is-urgent {
+  animation: urgency-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes urgency-pulse {
+  0%, 100% { opacity: 1;    }
+  50%       { opacity: 0.85; }
+}
+
+/* Days row — only shown when timer has > 24hrs left */
+.countdown-days {
+  font-size: 12px;
+  opacity: 0.85;
+  margin-bottom: 4px;
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .countdown-banner.is-urgent {
+    animation: none;
+  }
+}
