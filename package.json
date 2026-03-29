@@ -16,7 +16,7 @@
   },
   "devDependencies": {
     "@shopify/cli": "^3.92.1",
-    "@shopify/theme": "^3.49.7"
+    "@shopify/theme": "^3.58.2"
   },
   "engines": {
     "node": ">=20.10.0"
