@@ -1,4 +1,3 @@
-// web/frontend/components/StatusBadge.jsx
 import React from 'react';
 import { Badge } from '@shopify/polaris';
 

@@ -1,15 +1,7 @@
-// web/helpers/timerHelper.js
-
-/**
- * Given a timer object, returns its current status.
- * Used in the admin dashboard to show Active / Scheduled / Expired badges.
- */
 export function getTimerStatus(timer) {
   const now = new Date();
 
   if (timer.type === 'evergreen') {
-    // Evergreen timers are always "active" if isActive is true
-    // They don't have start/end dates
     return timer.isActive ? 'active' : 'paused';
   }
 
@@ -20,11 +12,7 @@ export function getTimerStatus(timer) {
   return 'active';
 }
 
-/**
- * For evergreen timers: given when the session started and how long
- * the timer should last, returns how many milliseconds are remaining.
- * Returns 0 if the timer has expired.
- */
+
 export function computeEvergreenRemaining(sessionStartMs, durationMs) {
   const elapsed  = Date.now() - sessionStartMs;
   const remaining = durationMs - elapsed;

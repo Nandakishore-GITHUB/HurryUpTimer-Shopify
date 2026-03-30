@@ -1,4 +1,3 @@
-// web/frontend/hooks/useTimers.js
 import { useState, useEffect, useCallback } from 'react';
 import { fetchTimers, deleteTimer } from '../services/client';
 

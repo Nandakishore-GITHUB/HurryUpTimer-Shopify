@@ -1,4 +1,3 @@
-// web/routes/analytics.js
 import { Router } from 'express';
 import Analytics from '../models/Analytics.js';
 import Timer from '../models/Timer.js';

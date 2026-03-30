@@ -1,5 +1,3 @@
-/* extensions/countdown-timer/assets/timer.css */
-
 /* The outer wrapper — hidden by default until JS confirms
    there's an active timer. Using min-height prevents CLS. */
 .countdown-wrapper {

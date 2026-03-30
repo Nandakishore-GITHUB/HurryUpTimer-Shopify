@@ -1,4 +1,4 @@
-// web/babel.config.js
+//babel.config.js
 export default {
   presets: [
     [

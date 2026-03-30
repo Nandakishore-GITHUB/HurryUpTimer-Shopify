@@ -1,4 +1,3 @@
-// web/middleware/verifyHmac.js
 import crypto from 'crypto';
 
 /**

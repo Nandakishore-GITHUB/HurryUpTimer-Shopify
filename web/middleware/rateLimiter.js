@@ -1,4 +1,3 @@
-// web/middleware/rateLimiter.js
 import rateLimit from 'express-rate-limit';
 
 // Applied to the widget endpoint — this gets hit by every storefront visitor

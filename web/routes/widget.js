@@ -1,4 +1,3 @@
-// web/routes/widget.js
 import { Router } from 'express';
 import Timer from '../models/Timer.js';
 import { resolveTimerForProduct, getTimerStatus } from '../helpers/timerHelper.js';

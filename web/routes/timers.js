@@ -1,4 +1,3 @@
-// web/routes/timers.js
 import { Router } from 'express';
 import { body, param, validationResult } from 'express-validator';
 import sanitizeHtml from 'sanitize-html';

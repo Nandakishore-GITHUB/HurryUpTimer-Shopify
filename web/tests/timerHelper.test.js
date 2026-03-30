@@ -1,4 +1,3 @@
-// web/tests/timerHelper.test.js
 import {
   getTimerStatus,
   computeEvergreenRemaining,

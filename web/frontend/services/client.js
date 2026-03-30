@@ -1,4 +1,3 @@
-// web/frontend/services/client.js
 //
 // Use the global fetch() API — App Bridge intercepts it and adds the session
 // token for requests to your app domain (see Shopify resource-fetching docs).

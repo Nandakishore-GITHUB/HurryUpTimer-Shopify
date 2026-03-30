@@ -1,4 +1,3 @@
-// web/index.js
 import 'dotenv/config';
 import express from 'express';
 import { join } from 'path';
@@ -18,7 +17,7 @@ const PORT = process.env.PORT || 3000;
 // ─── Global Middleware ────────────────────────────────────────────────────────
 app.use(cors()); // Allow storefront widget and analytics to call the API
 
-// ─── Shopify Auth Routes (must be BEFORE any session validation) ──────────────
+// ─── Shopify Auth Routes ──────────────
 // These routes handle the OAuth flow — they must be open/unauthenticated
 app.get(shopify.config.auth.path, shopify.auth.begin());
 app.get(
@@ -27,7 +26,7 @@ app.get(
   shopify.redirectToShopifyOrAppRoot()
 );
 
-// ─── Shopify Webhooks (must be BEFORE json body parser) ───────────────────────
+// ─── Shopify Webhooks ───────────────────────
 app.post(
   shopify.config.webhooks.path,
   shopify.processWebhooks({ webhookHandlers: GDPRWebhookHandlers })
@@ -35,7 +34,7 @@ app.post(
 
 app.use(express.json());
 
-// ─── Request timing middleware (for debugging slow routes) ────────────────────
+// ─── Request timing middleware - for debugging slow routes ────────────────────
 app.use((req, res, next) => {
   const start = Date.now();
   res.on('finish', () => {
