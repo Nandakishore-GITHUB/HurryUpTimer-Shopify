@@ -15,7 +15,7 @@
     "@shopify/app": "^3.0.0"
   },
   "devDependencies": {
-    "@shopify/cli": "^3.92.1",
+    "@shopify/cli": "^4.2.0",
     "@shopify/theme": "^3.49.7"
   },
   "engines": {
